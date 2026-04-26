@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Secret Page</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.login{
+  background:white;
+  padding:40px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input{
+  display:block;
+  width:250px;
+  padding:10px;
+  margin:10px auto;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:#764ba2;
+  color:white;
+  cursor:pointer;
+}
+
+.proposal{
+  display:none;
+  text-align:center;
+  color:white;
+}
+
+.buttons button{
+  margin:10px;
+}
+
+#yes{background:white;color:#ff4b7d}
+#no{background:#ff4b7d;color:white;position:relative}
+
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+<h2>Private Page</h2>
+<input type="text" id="username" placeholder="Username" />
+<input type="password" id="password" placeholder="Password" />
+<button onclick="login()">Enter</button>
+</div>
+
+<div class="proposal" id="proposalBox">
+<h1>I Have Something To Ask...</h1>
+<h2>Will You Be Mine? ❤️</h2>
+
+<div class="buttons">
+<button id="yes" onclick="yesClicked()">YES</button>
+<button id="no" onmouseover="moveButton()">NO</button>
+</div>
+</div>
+
+<script>
+function login(){
+  const u=document.getElementById('username').value;
+  const p=document.getElementById('password').value;
+
+  if(u==='rikto' && p==='oishi'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('proposalBox').style.display='block';
+    document.body.style.background='linear-gradient(135deg,#ff758c,#ff7eb3)';
+  }else{
+    alert('Wrong username or password');
+  }
+}
+
+function yesClicked(){
+  document.body.innerHTML="<h1 style='color:white;text-align:center;margin-top:40vh;font-family:sans-serif'>I love you ❤️</h1>";
+}
+
+function moveButton(){
+  var btn = document.getElementById('no');
+  var x = Math.random()*window.innerWidth - 100;
+  var y = Math.random()*window.innerHeight - 50;
+  btn.style.position = 'absolute';
+  btn.style.left = x + 'px';
+  btn.style.top = y + 'px';
+}
+</script>
+
+</body>
+</html>
